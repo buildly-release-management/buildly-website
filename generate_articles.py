@@ -3,6 +3,8 @@
 Generate blog articles for Buildly website
 """
 
+from pathlib import Path
+
 ARTICLES = {
     # Backend Articles
     "docker-containerization-guide.html": {
@@ -404,7 +406,7 @@ def generate_content(filename, data):
 
 if __name__ == "__main__":
     import os
-    articles_dir = "/Users/greglind/Projects/me/marketing/websites/buildly-website/articles"
+    articles_dir = str(Path(__file__).resolve().parent / "articles")
     
     for filename, data in ARTICLES.items():
         content = generate_content(filename, data)
