@@ -14,11 +14,13 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 VENV_DIR="$PROJECT_ROOT/.venv"
-REQUIREMENTS_FILE="$PROJECT_ROOT/requirements.txt"
+# The shared ForgeWeb this site is checked out in (ForgeWeb/sites/<this repo>)
+FORGEWEB_DIR="${FORGEWEB_DIR:-$(cd "$PROJECT_ROOT/../.." && pwd)}"
+REQUIREMENTS_FILE="$FORGEWEB_DIR/requirements.txt"
 PID_FILE="$PROJECT_ROOT/.admin-server.pid"
 LOG_FILE="$PROJECT_ROOT/.admin-server.log"
-SERVER_SCRIPT="$PROJECT_ROOT/ForgeWeb/admin/file-api.py"
-SERVER_DIR="$PROJECT_ROOT/ForgeWeb/admin"
+SERVER_SCRIPT="$FORGEWEB_DIR/admin/file-api.py"
+SERVER_DIR="$FORGEWEB_DIR/admin"
 DEFAULT_PORT=8000
 
 # Colors for output
@@ -153,7 +155,7 @@ get_server_pid() {
     fi
     
     # Try to find by process name
-    local pid=$(pgrep -f "python.*file-api.py" 2>/dev/null | head -1)
+    local pid=$(pgrep -f "$SERVER_SCRIPT" 2>/dev/null | head -1)
     if [[ -n "$pid" ]]; then
         echo "$pid"
         return 0
